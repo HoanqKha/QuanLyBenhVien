@@ -1,4 +1,4 @@
-﻿IF DB_ID(N'QLBenhVien') IS NULL CREATE DATABASE QLBenhVien;
+IF DB_ID(N'QLBenhVien') IS NULL CREATE DATABASE QLBenhVien;
 GO
 USE QLBenhVien;
 GO
@@ -53,7 +53,9 @@ CREATE TABLE NhapVien (
     MaHS INT NOT NULL UNIQUE REFERENCES HoSoBenhAn(MaHS),
     MaPhong INT NOT NULL REFERENCES PhongBenh(MaPhong),
     NgayNhap DATE NOT NULL,
-    NgayRa DATE NULL CHECK (NgayRa >= NgayNhap)
+    NgayRa DATE NULL,
+    CONSTRAINT CK_NhapVien_NgayRa
+        CHECK (NgayRa >= NgayNhap)
 );
 
 CREATE TABLE Thuoc (
